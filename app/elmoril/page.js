@@ -84,6 +84,8 @@ export default function ElmorilAdmin() {
   const [filter, setFilter] = useState('all');
   const [planFilter, setPlanFilter] = useState('all');
   const [view, setView] = useState('overview'); // overview | churches
+  const [confirmDelete, setConfirmDelete] = useState(null); // church object
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     try {
@@ -112,6 +114,17 @@ export default function ElmorilAdmin() {
   const toggleSort = (col) => {
     if (sort === col) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
     else { setSort(col); setSortDir('desc'); }
+  };
+
+  const deleteChurch = async (church) => {
+    setDeleting(true);
+    const key = sessionStorage.getItem('elmoril_key') || '';
+    try {
+      const res = await fetch(`/api/elmoril?key=${encodeURIComponent(key)}&id=${church.id}`, { method: 'DELETE' });
+      if (!res.ok) { const d = await res.json(); alert(`Delete failed: ${d.error}`); }
+      else { setConfirmDelete(null); await fetchData(key); }
+    } catch (e) { alert('Delete failed — check console.'); console.error(e); }
+    setDeleting(false);
   };
 
   // ── LOGIN ──
@@ -351,11 +364,12 @@ export default function ElmorilAdmin() {
                       <TH col="activationStage" right>Stage</TH>
                       <TH>Features used</TH>
                       <TH>Status</TH>
+                      <TH></TH>
                     </tr>
                   </thead>
                   <tbody>
                     {rows.length === 0 ? (
-                      <tr><td colSpan={12} style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>No churches match.</td></tr>
+                      <tr><td colSpan={13} style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>No churches match.</td></tr>
                     ) : rows.map(c => (
                       <tr key={c.id}
                         onMouseEnter={e => e.currentTarget.style.background = '#fafafa'}
@@ -396,6 +410,12 @@ export default function ElmorilAdmin() {
                             {c.isActive ? '● Active' : '● Inactive'}
                           </span>
                         </td>
+                        <td style={{ padding: '12px 14px', borderBottom: '1px solid #f1f5f9' }}>
+                          <button onClick={() => setConfirmDelete(c)}
+                            style={{ background: '#fef2f2', color: RED, border: `1px solid #fecaca`, borderRadius: 8, padding: '5px 10px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
+                            <i className="fas fa-trash-alt" style={{ marginRight: 4 }} />Delete
+                          </button>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -409,6 +429,38 @@ export default function ElmorilAdmin() {
           </>
         )}
       </div>
+
+      {/* ── DELETE CONFIRMATION MODAL ── */}
+      {confirmDelete && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 24 }}>
+          <div style={{ background: '#fff', borderRadius: 16, padding: '32px 28px', maxWidth: 420, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.4)' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: '#fef2f2', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+              <i className="fas fa-trash-alt" style={{ color: RED, fontSize: 20 }} />
+            </div>
+            <h2 style={{ fontSize: '1.1rem', fontWeight: 900, color: NAV, marginBottom: 8 }}>Delete church?</h2>
+            <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: 6 }}>
+              This will permanently delete <strong>{confirmDelete.name}</strong> (<code style={{ fontSize: '0.78rem', background: '#f1f5f9', padding: '1px 5px', borderRadius: 4 }}>/{confirmDelete.slug}</code>) and all its data:
+            </p>
+            <ul style={{ color: '#64748b', fontSize: '0.8rem', margin: '8px 0 20px 0', paddingLeft: 18, lineHeight: 1.8 }}>
+              <li>Members, attendance, sign-ins</li>
+              <li>Events, groups, communications</li>
+              <li>DBS records, incidents, first timers</li>
+              <li>Giving records, custom fields</li>
+            </ul>
+            <p style={{ color: RED, fontSize: '0.8rem', fontWeight: 700, marginBottom: 20 }}>This cannot be undone.</p>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <button onClick={() => setConfirmDelete(null)} disabled={deleting}
+                style={{ flex: 1, padding: '11px', border: '1px solid #e2e8f0', borderRadius: 10, background: '#fff', color: '#64748b', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.875rem' }}>
+                Cancel
+              </button>
+              <button onClick={() => deleteChurch(confirmDelete)} disabled={deleting}
+                style={{ flex: 1, padding: '11px', border: 'none', borderRadius: 10, background: RED, color: '#fff', fontWeight: 700, cursor: deleting ? 'default' : 'pointer', fontFamily: 'inherit', fontSize: '0.875rem', opacity: deleting ? 0.7 : 1 }}>
+                {deleting ? 'Deleting…' : 'Yes, delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

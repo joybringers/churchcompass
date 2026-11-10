@@ -140,3 +140,33 @@ export async function GET(req) {
 
   return NextResponse.json({ churches: churchStats, totals, funnel, monthlySignups });
 }
+
+export async function DELETE(req) {
+  const { searchParams } = new URL(req.url);
+  const key = searchParams.get('key');
+  const churchId = searchParams.get('id');
+
+  if (!key || key !== process.env.ELMORIL_ADMIN_KEY) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  if (!churchId) {
+    return NextResponse.json({ error: 'id required' }, { status: 400 });
+  }
+
+  // Delete related records first to avoid FK constraint errors
+  const tables = [
+    'cc_attendance', 'cc_members', 'cc_first_timers', 'cc_events',
+    'cc_event_registrations', 'cc_giving_records', 'cc_admin_users',
+    'cc_groups', 'cc_group_members', 'cc_communications',
+    'cc_dbs_records', 'cc_incidents', 'cc_custom_fields',
+    'cc_custom_field_values',
+  ];
+  for (const table of tables) {
+    await supabase.from(table).delete().eq('church_id', churchId);
+  }
+
+  const { error } = await supabase.from('cc_churches').delete().eq('id', churchId);
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  return NextResponse.json({ ok: true });
+}
