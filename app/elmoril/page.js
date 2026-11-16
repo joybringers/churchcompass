@@ -84,14 +84,32 @@ export default function ElmorilAdmin() {
   const [filter, setFilter] = useState('all');
   const [planFilter, setPlanFilter] = useState('all');
   const [view, setView] = useState('overview'); // overview | churches
-  const [confirmDelete, setConfirmDelete] = useState(null); // church object
+  const [confirmDelete, setConfirmDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
+
+  // ── OUTREACH STATE ──
+  const [emailModal, setEmailModal] = useState(null); // null | {target:'single'|'all-inactive', church?}
+  const [emailSubj, setEmailSubj] = useState('');
+  const [emailBody, setEmailBody] = useState('');
+  const [emailSending, setEmailSending] = useState(false);
+  const [notesModal, setNotesModal] = useState(null); // null | church object
+  const [allNotes, setAllNotes] = useState({});  // { [churchId]: [{id,text,method,date}] }
+  const [newNote, setNewNote] = useState('');
+  const [noteMethod, setNoteMethod] = useState('email');
+
+  const loadNotes = () => {
+    try { const s = localStorage.getItem('elmoril_outreach'); return s ? JSON.parse(s) : {}; } catch { return {}; }
+  };
+  const saveNotes = (n) => {
+    try { localStorage.setItem('elmoril_outreach', JSON.stringify(n)); } catch {}
+  };
 
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem('elmoril_key');
       if (saved) fetchData(saved);
     } catch {}
+    setAllNotes(loadNotes());
   }, []);
 
   const fetchData = async (k) => {
@@ -115,6 +133,71 @@ export default function ElmorilAdmin() {
     if (sort === col) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
     else { setSort(col); setSortDir('desc'); }
   };
+
+  // ── OUTREACH HELPERS ──
+  const EMAIL_TEMPLATE = (name) =>
+    `Hi${name ? ` ${name} team` : ''},\n\nWe noticed you haven't been active on ChurchCompass recently and wanted to check in.\n\nIs there anything we can help you with? We'd love to support you in getting the most out of ChurchCompass — whether that's setting up members, tracking attendance, or anything else.\n\nFeel free to reply to this email or book a quick call.\n\nWarm regards,\nThe ChurchCompass Team`;
+
+  const openEmailModal = (target, church) => {
+    setEmailSubj('Following up — ChurchCompass');
+    setEmailBody(EMAIL_TEMPLATE(target === 'single' ? church.name : ''));
+    setEmailModal({ target, church });
+  };
+
+  const quickMailto = (church) => {
+    const s = encodeURIComponent('Following up — ChurchCompass');
+    const b = encodeURIComponent(EMAIL_TEMPLATE(church.name));
+    window.open(`mailto:${church.adminEmail}?subject=${s}&body=${b}`, '_blank');
+  };
+
+  const mailtoAllInactive = () => {
+    if (!churches) return;
+    const bccs = churches.filter(c => !c.isActive).map(c => c.adminEmail).join(',');
+    const s = encodeURIComponent('Following up — ChurchCompass');
+    const b = encodeURIComponent(EMAIL_TEMPLATE(''));
+    window.open(`mailto:?bcc=${bccs}&subject=${s}&body=${b}`, '_blank');
+  };
+
+  const sendViaResend = async () => {
+    if (!emailModal) return;
+    setEmailSending(true);
+    const key = sessionStorage.getItem('elmoril_key') || '';
+    const to = emailModal.target === 'all-inactive'
+      ? churches.filter(c => !c.isActive).map(c => c.adminEmail)
+      : [emailModal.church.adminEmail];
+    try {
+      const res = await fetch('/api/elmoril/email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, to, subject: emailSubj, body: emailBody }),
+      });
+      const d = await res.json();
+      if (!res.ok) alert(`Send failed: ${d.error}`);
+      else { setEmailModal(null); alert(`Sent to ${to.length} recipient${to.length > 1 ? 's' : ''} ✓`); }
+    } catch (e) { alert('Send failed — check console'); console.error(e); }
+    setEmailSending(false);
+  };
+
+  const addNote = () => {
+    if (!notesModal || !newNote.trim()) return;
+    const all = { ...allNotes };
+    const churchNotes = all[notesModal.id] || [];
+    const note = { id: Date.now().toString(), text: newNote.trim(), method: noteMethod, date: new Date().toISOString() };
+    all[notesModal.id] = [note, ...churchNotes];
+    saveNotes(all);
+    setAllNotes(all);
+    setNewNote('');
+  };
+
+  const deleteNote = (churchId, noteId) => {
+    const all = { ...allNotes };
+    all[churchId] = (all[churchId] || []).filter(n => n.id !== noteId);
+    saveNotes(all);
+    setAllNotes(all);
+  };
+
+  const methodLabel = { email: '✉️ Email', phone: '📞 Call', meeting: '🤝 Meeting', other: '📝 Note' };
+  const fmtNoteDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' });
 
   const deleteChurch = async (church) => {
     setDeleting(true);
@@ -345,6 +428,16 @@ export default function ElmorilAdmin() {
                   </button>
                 ))}
               </div>
+              <div style={{ display: 'flex', gap: 6, marginLeft: 'auto' }}>
+                <button onClick={mailtoAllInactive}
+                  style={{ padding: '7px 12px', border: '1px solid #bbf7d0', borderRadius: 10, background: '#f0fdf4', color: '#16a34a', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
+                  <i className="fas fa-envelope" style={{ marginRight: 5 }} />Mail inactive
+                </button>
+                <button onClick={() => openEmailModal('all-inactive')}
+                  style={{ padding: '7px 12px', border: `1px solid #c7d2fe`, borderRadius: 10, background: '#eef2ff', color: ACCENT, fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
+                  <i className="fas fa-paper-plane" style={{ marginRight: 5 }} />Email inactive
+                </button>
+              </div>
             </div>
 
             <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden' }}>
@@ -411,10 +504,33 @@ export default function ElmorilAdmin() {
                           </span>
                         </td>
                         <td style={{ padding: '12px 14px', borderBottom: '1px solid #f1f5f9' }}>
-                          <button onClick={() => setConfirmDelete(c)}
-                            style={{ background: '#fef2f2', color: RED, border: `1px solid #fecaca`, borderRadius: 8, padding: '5px 10px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
-                            <i className="fas fa-trash-alt" style={{ marginRight: 4 }} />Delete
-                          </button>
+                          <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
+                            {/* Option 1: quick mailto */}
+                            <button onClick={() => quickMailto(c)} title="Open in email client"
+                              style={{ background: '#f0fdf4', color: '#16a34a', border: '1px solid #bbf7d0', borderRadius: 7, padding: '5px 8px', fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'inherit' }}>
+                              <i className="fas fa-envelope" />
+                            </button>
+                            {/* Option 2: Resend compose */}
+                            <button onClick={() => openEmailModal('single', c)} title="Compose & send via Resend"
+                              style={{ background: '#eef2ff', color: ACCENT, border: '1px solid #c7d2fe', borderRadius: 7, padding: '5px 8px', fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'inherit' }}>
+                              <i className="fas fa-paper-plane" />
+                            </button>
+                            {/* Option 3: notes */}
+                            <button onClick={() => { setNotesModal(c); setNewNote(''); setNoteMethod('email'); }} title="Outreach notes"
+                              style={{ background: allNotes[c.id]?.length ? '#fffbeb' : '#f8fafc', color: allNotes[c.id]?.length ? GOLD : '#94a3b8', border: `1px solid ${allNotes[c.id]?.length ? '#fde68a' : '#e2e8f0'}`, borderRadius: 7, padding: '5px 8px', fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'inherit', position: 'relative' }}>
+                              <i className="fas fa-sticky-note" />
+                              {allNotes[c.id]?.length > 0 && (
+                                <span style={{ position: 'absolute', top: -4, right: -4, width: 14, height: 14, borderRadius: '50%', background: GOLD, color: '#fff', fontSize: '0.55rem', fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                  {allNotes[c.id].length}
+                                </span>
+                              )}
+                            </button>
+                            {/* Delete */}
+                            <button onClick={() => setConfirmDelete(c)} title="Delete church"
+                              style={{ background: '#fef2f2', color: RED, border: '1px solid #fecaca', borderRadius: 7, padding: '5px 8px', fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'inherit' }}>
+                              <i className="fas fa-trash-alt" />
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -429,6 +545,108 @@ export default function ElmorilAdmin() {
           </>
         )}
       </div>
+
+      {/* ── EMAIL COMPOSE MODAL ── */}
+      {emailModal && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 24 }}>
+          <div style={{ background: '#fff', borderRadius: 16, padding: '28px', maxWidth: 540, width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.4)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+              <div>
+                <h2 style={{ fontSize: '1rem', fontWeight: 900, color: NAV, margin: 0 }}>Compose outreach email</h2>
+                <p style={{ color: '#94a3b8', fontSize: '0.78rem', margin: '4px 0 0' }}>
+                  {emailModal.target === 'all-inactive' ? `To all inactive churches (${churches.filter(c => !c.isActive).length})` : `To: ${emailModal.church?.adminEmail}`}
+                </p>
+              </div>
+              <button onClick={() => setEmailModal(null)} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#94a3b8', lineHeight: 1 }}>×</button>
+            </div>
+            <div style={{ marginBottom: 12 }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: 6 }}>Subject</label>
+              <input value={emailSubj} onChange={e => setEmailSubj(e.target.value)}
+                style={{ width: '100%', padding: '10px 12px', border: '1px solid #e2e8f0', borderRadius: 10, fontSize: '0.875rem', fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' }} />
+            </div>
+            <div style={{ marginBottom: 18 }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: 6 }}>Message</label>
+              <textarea value={emailBody} onChange={e => setEmailBody(e.target.value)} rows={9}
+                style={{ width: '100%', padding: '10px 12px', border: '1px solid #e2e8f0', borderRadius: 10, fontSize: '0.8rem', fontFamily: 'inherit', outline: 'none', resize: 'vertical', lineHeight: 1.6, boxSizing: 'border-box' }} />
+            </div>
+            <div style={{ background: '#f8fafc', borderRadius: 10, padding: '10px 14px', marginBottom: 18, fontSize: '0.72rem', color: '#64748b' }}>
+              <strong style={{ color: NAV }}>Option 1 — Mail client:</strong> Opens your email client. No Resend key needed.<br />
+              <strong style={{ color: ACCENT }}>Option 2 — Send via Resend:</strong> Sends from server. Requires <code>RESEND_API_KEY</code> in Vercel env vars.
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button onClick={() => setEmailModal(null)}
+                style={{ padding: '10px 16px', border: '1px solid #e2e8f0', borderRadius: 10, background: '#fff', color: '#64748b', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.875rem' }}>
+                Cancel
+              </button>
+              <button onClick={() => {
+                const to = emailModal.target === 'all-inactive'
+                  ? churches.filter(c => !c.isActive).map(c => c.adminEmail).join(',')
+                  : emailModal.church.adminEmail;
+                window.open(`mailto:${to}?subject=${encodeURIComponent(emailSubj)}&body=${encodeURIComponent(emailBody)}`, '_blank');
+              }} style={{ padding: '10px 16px', border: '1px solid #bbf7d0', borderRadius: 10, background: '#f0fdf4', color: '#16a34a', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.875rem' }}>
+                <i className="fas fa-envelope" style={{ marginRight: 6 }} />Open in mail client
+              </button>
+              <button onClick={sendViaResend} disabled={emailSending}
+                style={{ flex: 1, padding: '10px 16px', border: 'none', borderRadius: 10, background: ACCENT, color: '#fff', fontWeight: 700, cursor: emailSending ? 'default' : 'pointer', fontFamily: 'inherit', fontSize: '0.875rem', opacity: emailSending ? 0.7 : 1 }}>
+                <i className="fas fa-paper-plane" style={{ marginRight: 6 }} />{emailSending ? 'Sending…' : 'Send via Resend'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── NOTES MODAL ── */}
+      {notesModal && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 24 }}>
+          <div style={{ background: '#fff', borderRadius: 16, padding: '28px', maxWidth: 500, width: '100%', maxHeight: '85vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 60px rgba(0,0,0,0.4)' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20, flexShrink: 0 }}>
+              <div>
+                <h2 style={{ fontSize: '1rem', fontWeight: 900, color: NAV, margin: 0 }}>Outreach notes</h2>
+                <p style={{ color: '#94a3b8', fontSize: '0.78rem', margin: '4px 0 0' }}>{notesModal.name} · {notesModal.adminEmail}</p>
+              </div>
+              <button onClick={() => setNotesModal(null)} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#94a3b8', lineHeight: 1, flexShrink: 0 }}>×</button>
+            </div>
+
+            {/* Add note */}
+            <div style={{ background: '#f8fafc', borderRadius: 12, padding: 16, marginBottom: 16, flexShrink: 0 }}>
+              <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
+                {Object.entries(methodLabel).map(([k, v]) => (
+                  <button key={k} onClick={() => setNoteMethod(k)}
+                    style={{ padding: '5px 10px', border: `1px solid ${noteMethod === k ? GOLD : '#e2e8f0'}`, borderRadius: 20, background: noteMethod === k ? '#fffbeb' : '#fff', color: noteMethod === k ? '#92400e' : '#64748b', fontWeight: 700, fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'inherit' }}>
+                    {v}
+                  </button>
+                ))}
+              </div>
+              <textarea value={newNote} onChange={e => setNewNote(e.target.value)}
+                placeholder="Add a note about this outreach…" rows={3}
+                style={{ width: '100%', padding: '10px 12px', border: '1px solid #e2e8f0', borderRadius: 10, fontSize: '0.8rem', fontFamily: 'inherit', outline: 'none', resize: 'none', lineHeight: 1.6, boxSizing: 'border-box', marginBottom: 10 }} />
+              <button onClick={addNote} disabled={!newNote.trim()}
+                style={{ padding: '8px 16px', border: 'none', borderRadius: 10, background: GOLD, color: '#fff', fontWeight: 700, cursor: newNote.trim() ? 'pointer' : 'default', fontFamily: 'inherit', fontSize: '0.8rem', opacity: newNote.trim() ? 1 : 0.5 }}>
+                Save note
+              </button>
+            </div>
+
+            {/* Note history */}
+            <div style={{ overflowY: 'auto', flex: 1 }}>
+              {(allNotes[notesModal.id] || []).length === 0 ? (
+                <p style={{ textAlign: 'center', color: '#94a3b8', fontSize: '0.8rem', marginTop: 20 }}>No notes yet.</p>
+              ) : (allNotes[notesModal.id] || []).map(n => (
+                <div key={n.id} style={{ padding: '12px 14px', borderRadius: 10, background: '#fafafa', border: '1px solid #f1f5f9', marginBottom: 8 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: GOLD, background: '#fffbeb', padding: '2px 8px', borderRadius: 20 }}>{methodLabel[n.method] || n.method}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ fontSize: '0.68rem', color: '#94a3b8' }}>{fmtNoteDate(n.date)}</span>
+                      <button onClick={() => deleteNote(notesModal.id, n.id)}
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#cbd5e1', fontSize: 12, padding: 0, lineHeight: 1 }}>✕</button>
+                    </div>
+                  </div>
+                  <p style={{ margin: 0, fontSize: '0.8rem', color: '#374151', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{n.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── DELETE CONFIRMATION MODAL ── */}
       {confirmDelete && (
