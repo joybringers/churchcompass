@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import useIsNigeria from '@/lib/useIsNigeria';
+import LegalNotice from "@/components/LegalNotice";
 
 const NAV = '#1e3a5f';
 const GOLD = '#f59e0b';
@@ -325,6 +326,7 @@ export default function Pricing() {
         <button onClick={() => router.push('/privacy')} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'inherit' }}>Privacy Policy</button>
         <span style={{ margin: '0 12px' }}>·</span>
         <button onClick={() => router.push('/terms')} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'inherit' }}>Terms of Service</button>
+      <div style={{ marginTop: 8, fontSize: "0.72rem", lineHeight: 1.5 }}><LegalNotice /></div>
       </footer>
     </div>
   );

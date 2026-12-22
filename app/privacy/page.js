@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import LegalNotice from "@/components/LegalNotice";
 
 const NAV = '#1e3a5f';
 const GOLD = '#f59e0b';
@@ -32,8 +33,8 @@ export default function Privacy() {
         <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: 40 }}>Last updated: 1 November 2026</p>
 
         <Section title="1. Who we are">
-          <p>ChurchCompass is a service operated by <strong>Elmoril Ltd</strong> ("we", "us", "our"), a company registered in England and Wales. We provide free church management software to churches and faith communities.</p>
-          <p style={{ marginTop: 10 }}>For data protection purposes, Elmoril Ltd is the data controller for information we collect directly. Each church using ChurchCompass is a separate data controller for the personal data of their own members and visitors.</p>
+          <p>ChurchCompass is a service operated by <strong>ELMORIL Limited</strong> ("we", "us", "our"), a company registered in England and Wales. We provide free church management software to churches and faith communities.</p>
+          <p style={{ marginTop: 10 }}>For data protection purposes, ELMORIL Limited is the data controller for information we collect directly. Each church using ChurchCompass is a separate data controller for the personal data of their own members and visitors.</p>
           <p style={{ marginTop: 10 }}>Contact us: <strong>privacy@elmorilx.com</strong></p>
         </Section>
 
@@ -64,7 +65,7 @@ export default function Privacy() {
 
         <Section title="5. Who sees your data">
           <p><strong>Church admins</strong> can see all data for their own church only. They cannot see data from other churches.</p>
-          <p style={{ marginTop: 10 }}><strong>Elmoril staff</strong> may access data for support and maintenance purposes, bound by confidentiality obligations.</p>
+          <p style={{ marginTop: 10 }}><strong>ELMORIL staff</strong> may access data for support and maintenance purposes, bound by confidentiality obligations.</p>
           <p style={{ marginTop: 10 }}><strong>Supabase</strong> — we use Supabase (a PostgreSQL database platform) to store all data. Supabase processes data under a Data Processing Agreement compliant with UK GDPR.</p>
           <p style={{ marginTop: 10 }}><strong>Vercel</strong> — our application runs on Vercel's hosting platform. Vercel processes request data under standard DPAs.</p>
           <p style={{ marginTop: 10 }}><strong>Resend</strong> — we use Resend to send transactional emails. Only the recipient's email address and the email content are shared.</p>
@@ -112,6 +113,7 @@ export default function Privacy() {
 
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
         ELMORIL™ ChurchCompass — free church management · elmorilx.com
+      <div style={{ marginTop: 8, fontSize: "0.72rem", lineHeight: 1.5 }}><LegalNotice /></div>
       </footer>
     </div>
   );

@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import LegalNotice from "@/components/LegalNotice";
 
 const NAV = '#1e3a5f';
 const GOLD = '#f59e0b';
@@ -91,6 +92,7 @@ export default function ResetPassword() {
         <a href="/privacy" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', textDecoration: 'underline' }}>Privacy Policy</a>
         <span style={{ margin: '0 12px' }}>·</span>
         <a href="/terms" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', textDecoration: 'underline' }}>Terms of Service</a>
+      <div style={{ marginTop: 8, fontSize: "0.72rem", lineHeight: 1.5 }}><LegalNotice /></div>
       </footer>
     </div>
   );

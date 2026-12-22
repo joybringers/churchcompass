@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import LegalNotice from "@/components/LegalNotice";
 
 const NAV = '#1e3a5f';
 const GOLD = '#f59e0b';
@@ -32,7 +33,7 @@ export default function Terms() {
         <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: 40 }}>Last updated: 4 November 2026</p>
 
         <Section title="1. About ChurchCompass">
-          <p>ChurchCompass is a church management platform operated by <strong>Elmoril Ltd</strong> ("we", "us", "our"), a company registered in England and Wales. By registering for or using ChurchCompass, you agree to these Terms of Service.</p>
+          <p>ChurchCompass is a church management platform operated by <strong>ELMORIL Limited</strong> ("we", "us", "our"), a company registered in England and Wales. By registering for or using ChurchCompass, you agree to these Terms of Service.</p>
           <p style={{ marginTop: 10 }}>Contact: <strong>hello@elmorilx.com</strong></p>
         </Section>
 
@@ -107,7 +108,7 @@ export default function Terms() {
         </Section>
 
         <Section title="10. Limitation of liability">
-          <p>To the fullest extent permitted by law, Elmoril Ltd shall not be liable for:</p>
+          <p>To the fullest extent permitted by law, ELMORIL Limited shall not be liable for:</p>
           <ul style={{ paddingLeft: 20, margin: '10px 0 0' }}>
             <li style={{ marginBottom: 8 }}>Loss of data, revenue, or profits arising from use of ChurchCompass.</li>
             <li style={{ marginBottom: 8 }}>Any indirect or consequential loss.</li>
@@ -119,7 +120,7 @@ export default function Terms() {
         </Section>
 
         <Section title="11. Intellectual property">
-          <p>ChurchCompass, including all software, design, and content, is owned by Elmoril Ltd. ELMORIL™ is a trademark of Elmoril Ltd. These terms do not grant you any rights to our intellectual property, including our trademarks.</p>
+          <p>ChurchCompass, including all software, design, and content, is owned by ELMORIL Limited. ELMORIL™ is a trademark of ELMORIL Limited. These terms do not grant you any rights to our intellectual property, including our trademarks.</p>
           <p style={{ marginTop: 10 }}>Your church's data (member records, attendance, giving records, etc.) remains yours. You may export your data at any time using the export functions in the platform. On account closure, we will retain data for 30 days before deletion, during which you may request an export.</p>
         </Section>
 
@@ -139,6 +140,7 @@ export default function Terms() {
 
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
         ELMORIL™ ChurchCompass — free church management · elmorilx.com
+      <div style={{ marginTop: 8, fontSize: "0.72rem", lineHeight: 1.5 }}><LegalNotice /></div>
       </footer>
     </div>
   );
