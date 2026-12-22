@@ -1,16 +1,12 @@
 import { NextResponse } from 'next/server';
-import crypto from 'crypto';
+import { verifyPaystackSignature } from '@/lib/paystack';
 import { supabase } from '@/lib/supabase';
 
 export async function POST(req) {
   const rawBody = await req.text();
   const signature = req.headers.get('x-paystack-signature') || '';
-  const hash = crypto
-    .createHmac('sha512', process.env.PAYSTACK_SECRET_KEY || '')
-    .update(rawBody)
-    .digest('hex');
 
-  if (hash !== signature) {
+  if (!verifyPaystackSignature(rawBody, signature)) {
     return NextResponse.json({ error: 'Invalid signature.' }, { status: 400 });
   }
 

@@ -36,6 +36,7 @@ export async function POST(req) {
       plan: planCode,
       callback_url: `${origin}/${church.slug}/admin/settings?upgraded=1`,
       metadata: {
+        app: 'churchcompass',
         church_id: church.id,
         billing: isAnnual ? 'annual' : 'monthly',
       },

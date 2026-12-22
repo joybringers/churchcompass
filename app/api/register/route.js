@@ -78,7 +78,7 @@ export async function POST(req) {
               amount: isAnnual ? 2000000 : 200000, // kobo
               plan: planCode,
               callback_url: `${baseUrl}/${slug}/admin?upgraded=1`,
-              metadata: { church_id: church.id, billing: isAnnual ? 'annual' : 'monthly' },
+              metadata: { app: 'churchcompass', church_id: church.id, billing: isAnnual ? 'annual' : 'monthly' },
             }),
           });
           const psData = await psRes.json();
