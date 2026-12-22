@@ -82,7 +82,7 @@ ${baseUrl}/${church.slug}/admin/guard
 If you have any questions, reply to this email.
 
 The ChurchCompass Team
-Powered by Elmoril`;
+Powered by ELMORIL™`;
 
     const result = await sendEmail({
       to: church.admin_email,

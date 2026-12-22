@@ -66,7 +66,7 @@ export default function ChurchProfile() {
       <div style={{ fontSize: '3rem', marginBottom: 12 }}>🔍</div>
       <h1 style={{ color: NAV, fontWeight: 800, marginBottom: 8 }}>Church not found</h1>
       <p style={{ color: '#64748b' }}>The link "{slug}" doesn't match any church in ChurchCompass.</p>
-      <a href="/" style={{ marginTop: 20, color: NAV, fontWeight: 600, fontSize: '0.875rem' }}>← Back to ChurchCompass</a>
+      <a href="/" style={{ marginTop: 20, color: NAV, fontWeight: 600, fontSize: '0.875rem' }}>← Back to ELMORIL™ ChurchCompass</a>
     </div>
   );
 

@@ -111,7 +111,7 @@ export default function Privacy() {
       </div>
 
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
-        ChurchCompass — free church management · by Elmoril · elmorilx.com
+        ELMORIL™ ChurchCompass — free church management · elmorilx.com
       </footer>
     </div>
   );

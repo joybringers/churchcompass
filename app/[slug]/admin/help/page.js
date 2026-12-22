@@ -125,14 +125,14 @@ export default function HelpPage() {
 
         {/* Page header */}
         <div style={{ marginBottom: 32 }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>ChurchCompass</div>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>ELMORIL™ ChurchCompass</div>
           <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: NAV, margin: '0 0 8px' }}>User Guide</h1>
           <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Everything you need to get the most out of ChurchCompass — from setup to daily use.</p>
         </div>
 
         {/* ── 1. INTRODUCTION ── */}
         <SectionHeader id="intro" number="1" title="Introduction" icon="fa-compass" />
-        <P>ChurchCompass is a web-based church management platform built by Elmoril Ltd to help churches of all sizes run smoothly. Everything your team needs — member records, kiosk sign-in, attendance tracking, digital welcome cards, event management, and safeguarding logs — is in one place, accessible from any device with a browser.</P>
+        <P>ELMORIL™ ChurchCompass is a web-based church management platform built by Elmoril Ltd to help churches of all sizes run smoothly. Everything your team needs — member records, kiosk sign-in, attendance tracking, digital welcome cards, event management, and safeguarding logs — is in one place, accessible from any device with a browser.</P>
         <H2>What ChurchCompass does for you</H2>
         <UL items={[
           'Keep a live directory of your congregation — adults, youth, and children all in one Members list.',
@@ -335,7 +335,7 @@ export default function HelpPage() {
 
         {/* Footer */}
         <div style={{ marginTop: 48, padding: '24px 0', borderTop: '1px solid #e2e8f0', textAlign: 'center' }}>
-          <p style={{ color: '#94a3b8', fontSize: '0.8rem' }}>ChurchCompass is built by Elmoril Ltd</p>
+          <p style={{ color: '#94a3b8', fontSize: '0.8rem' }}>ELMORIL™ ChurchCompass is built by Elmoril Ltd</p>
           <a href="mailto:admin@elmorilx.com" style={{ color: NAV, fontSize: '0.85rem', fontWeight: 600 }}>admin@elmorilx.com</a>
           <span style={{ color: '#cbd5e1', margin: '0 8px' }}>·</span>
           <a href="https://elmorilx.com" target="_blank" rel="noreferrer" style={{ color: NAV, fontSize: '0.85rem', fontWeight: 600 }}>elmorilx.com</a>
