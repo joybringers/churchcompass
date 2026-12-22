@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import useIsNigeria from '@/lib/useIsNigeria';
 
 const NAV = '#1e3a5f';
 const GOLD = '#f59e0b';
@@ -127,16 +128,10 @@ function ContactModal({ onClose }) {
 export default function Pricing() {
   const [billing, setBilling] = useState('monthly');
   const [showContact, setShowContact] = useState(false);
-  const [isNigeria, setIsNigeria] = useState(false);
+  const isNigeria = useIsNigeria();
   const isAnnual = billing === 'annual';
   const router = useRouter();
 
-  useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      setIsNigeria(tz.startsWith('Africa/') && new Date().getTimezoneOffset() === -60);
-    } catch {}
-  }, []);
 
   return (
     <div style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif', display: 'flex', flexDirection: 'column' }}>

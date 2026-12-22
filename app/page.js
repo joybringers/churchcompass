@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import useIsNigeria from '@/lib/useIsNigeria';
 
 const NAV = '#1e3a5f';
 const GOLD = '#f59e0b';
@@ -57,13 +58,7 @@ function ContactModal({ onClose }) {
 export default function Landing() {
   const router = useRouter();
   const [showContact, setShowContact] = useState(false);
-  const [isNigeria, setIsNigeria] = useState(false);
-  useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      setIsNigeria(tz.startsWith('Africa/') && new Date().getTimezoneOffset() === -60);
-    } catch {}
-  }, []);
+  const isNigeria = useIsNigeria();
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {showContact && <ContactModal onClose={() => setShowContact(false)} />}

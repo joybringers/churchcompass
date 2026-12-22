@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import useIsNigeria from '@/lib/useIsNigeria';
 
 const NAV = '#1e3a5f';
 const GOLD = '#f59e0b';
@@ -19,14 +20,8 @@ function RegisterForm() {
   const [form, setForm] = useState({ name: '', slug: '', denomination: '', address: '', phone: '', adminEmail: '', password: '', confirm: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [isNigeria, setIsNigeria] = useState(false);
+  const isNigeria = useIsNigeria();
 
-  useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      setIsNigeria(tz.startsWith('Africa/') && new Date().getTimezoneOffset() === -60);
-    } catch {}
-  }, []);
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
   const handleName = (v) => { set('name', v); if (!form.slug || form.slug === slugify(form.name)) set('slug', slugify(v)); };

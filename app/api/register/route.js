@@ -3,10 +3,13 @@ import bcrypt from 'bcryptjs';
 import Stripe from 'stripe';
 import { supabase } from '@/lib/supabase';
 import { sendEmail } from '@/lib/email';
+import { visitorCountry } from '@/lib/geo';
 
 export async function POST(req) {
   try {
-    const { name, slug, denomination, address, phone, adminEmail, password, plan, billing, currency } = await req.json();
+    const { name, slug, denomination, address, phone, adminEmail, password, plan, billing } = await req.json();
+    // The currency (and so Stripe vs Paystack) is decided here from the visitor's country, never from the request body.
+    const currency = visitorCountry(req) === 'NG' ? 'ngn' : 'gbp';
     if (!name || !slug || !adminEmail || !password) return NextResponse.json({ error: 'Missing required fields.' }, { status: 400 });
 
     const { data: existing } = await supabase.from('cc_churches').select('id').eq('slug', slug).single();

@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCC } from '../layout';
+import useIsNigeria from '@/lib/useIsNigeria';
 
 const NAV = '#1e3a5f';
 const GOLD = '#f59e0b';
@@ -68,18 +69,12 @@ export default function Settings() {
   // Billing
   const [billingLoading, setBillingLoading] = useState(false);
   const [upgradeLoading, setUpgradeLoading] = useState('');
-  const [isNigeria, setIsNigeria] = useState(false);
+  const isNigeria = useIsNigeria();
 
   const { church, token, slug, admin } = ctx || {};
   const isPro = church?.plan === 'pro' || church?.plan === 'custom';
   const isPaystack = church?.payment_provider === 'paystack' || church?.payment_provider === 'flutterwave';
 
-  useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      setIsNigeria(tz.startsWith('Africa/') && new Date().getTimezoneOffset() === -60);
-    } catch {}
-  }, []);
 
   useEffect(() => {
     if (!ctx) return;
