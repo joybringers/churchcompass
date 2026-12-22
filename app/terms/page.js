@@ -120,7 +120,7 @@ export default function Terms() {
         </Section>
 
         <Section title="11. Intellectual property">
-          <p>ChurchCompass, including all software, design, and content, is owned by ELMORIL Limited. ELMORIL™ is a trademark of ELMORIL Limited. These terms do not grant you any rights to our intellectual property, including our trademarks.</p>
+          <p>ChurchCompass, including all software, design, and content, is owned by ELMORIL Limited. ELMORIL™ is a trademark of ELMORIL Limited, registered in Nigeria. These terms do not grant you any rights to our intellectual property, including our trademarks.</p>
           <p style={{ marginTop: 10 }}>Your church's data (member records, attendance, giving records, etc.) remains yours. You may export your data at any time using the export functions in the platform. On account closure, we will retain data for 30 days before deletion, during which you may request an export.</p>
         </Section>
 
