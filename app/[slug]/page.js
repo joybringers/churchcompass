@@ -1,4 +1,5 @@
 'use client';
+import BrandLogo from '@/components/BrandLogo';
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 
@@ -76,10 +77,8 @@ export default function ChurchProfile() {
       {/* Header strip */}
       <div style={{ background: NAV, padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ width: 24, height: 24, borderRadius: 6, background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-church" style={{ color: NAV, fontSize: 12 }} />
-          </div>
-          <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.78rem', fontWeight: 600 }}>Powered by SHALE<span style={{ color: GOLD }}>THE</span></span>
+          <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.78rem', fontWeight: 600 }}>Powered by</span>
+          <BrandLogo dark size="0.85rem" />
         </div>
         <button onClick={() => router.push(`/${slug}/admin`)}
           style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.6)', borderRadius: 8, padding: '5px 12px', cursor: 'pointer', fontSize: '0.75rem', fontFamily: 'inherit' }}>

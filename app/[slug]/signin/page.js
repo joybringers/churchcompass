@@ -1,4 +1,5 @@
 'use client';
+import BrandLogo from '@/components/BrandLogo';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams } from 'next/navigation';
 
@@ -295,11 +296,8 @@ export default function Signin() {
       {/* Top bar */}
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', zIndex: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 32, height: 32, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-church" style={{ color: NAV, fontSize: 16 }} />
-          </div>
           <div>
-            <div style={{ color: '#fff', fontWeight: 900, fontSize: '0.85rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></div>
+            <BrandLogo dark />
             <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.7rem' }}>{church.name}</div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 'use client';
+import BrandLogo from '@/components/BrandLogo';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import useIsNigeria from '@/lib/useIsNigeria';
@@ -83,12 +84,7 @@ export default function Landing() {
       `}</style>
       <header className="cc-nav" style={{ background: NAV, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 34, height: 34, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <i className="fas fa-church" style={{ color: NAV, fontSize: 17 }} />
-          </div>
-          <span className="cc-nav-logo-text" style={{ color: '#fff', fontWeight: 800, letterSpacing: '0.05em' }}>
-            SHALE<span style={{ color: GOLD }}>THE</span>
-          </span>
+          <BrandLogo dark size="clamp(13px, 3.8vw, 18px)" />
         </div>
         <div className="cc-nav-btns" style={{ display: 'flex', gap: 10 }}>
           <button onClick={() => router.push('/login')} className="cc-btn-signin"

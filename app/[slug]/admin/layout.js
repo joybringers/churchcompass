@@ -1,4 +1,5 @@
 'use client';
+import BrandLogo from '@/components/BrandLogo';
 import { createContext, useContext, useState, useEffect } from 'react';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 
@@ -101,11 +102,8 @@ export default function AdminLayout({ children }) {
     <div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
       <div style={{ background: '#fff', borderRadius: 16, padding: '36px 32px', maxWidth: 400, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
-          <div style={{ width: 36, height: 36, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-church" style={{ color: NAV, fontSize: 18 }} />
-          </div>
           <div>
-            <div style={{ fontWeight: 800, color: NAV, fontSize: '0.95rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></div>
+            <BrandLogo />
             <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{church.name}</div>
           </div>
         </div>
@@ -142,10 +140,7 @@ export default function AdminLayout({ children }) {
         <aside style={{ width: 220, background: NAV, display: 'flex', flexDirection: 'column', flexShrink: 0, position: 'sticky', top: 0, height: '100vh', overflowY: 'auto' }}>
           <div style={{ padding: '20px 16px 12px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-              <div style={{ width: 28, height: 28, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <i className="fas fa-church" style={{ color: NAV, fontSize: 14 }} />
-              </div>
-              <span style={{ color: '#fff', fontWeight: 800, fontSize: '0.85rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
+              <BrandLogo dark />
             </div>
             <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', marginTop: 6, paddingLeft: 2 }}>{church.name}</div>
             {(() => {

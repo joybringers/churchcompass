@@ -88,7 +88,7 @@ Powered by ELMORIL™`;
       to: church.admin_email,
       subject,
       body,
-      fromName: 'Shalethe Safeguarding',
+      fromName: 'ELMORIL Shalethe Safeguarding',
     });
 
     if (result.sent) {

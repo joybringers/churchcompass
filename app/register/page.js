@@ -1,4 +1,5 @@
 'use client';
+import BrandLogo from '@/components/BrandLogo';
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import useIsNigeria from '@/lib/useIsNigeria';
@@ -55,10 +56,7 @@ function RegisterForm() {
     <div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', flexDirection: 'column' }}>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}>
-        <div style={{ width: 32, height: 32, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <i className="fas fa-church" style={{ color: NAV, fontSize: 16 }} />
-        </div>
-        <span style={{ fontWeight: 800, fontSize: '1.1rem', color: NAV }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
+        <BrandLogo />
       </div>
 
       <div style={{ background: '#fff', borderRadius: 16, padding: '36px 32px', maxWidth: 540, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>

@@ -1,4 +1,5 @@
 'use client';
+import BrandLogo from '@/components/BrandLogo';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import useIsNigeria from '@/lib/useIsNigeria';
@@ -146,7 +147,7 @@ export default function Pricing() {
               <path d="M12 2L8 8H2l4.5 3.5L4 18l8-5 8 5-2.5-6.5L22 8h-6L12 2z" fill={NAV} />
             </svg>
           </div>
-          <span style={{ color: '#fff', fontWeight: 800, fontSize: '0.95rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
+          <BrandLogo dark />
         </div>
         <button onClick={() => router.push('/')} style={{ background: 'transparent', color: 'rgba(255,255,255,0.7)', border: 'none', fontSize: '0.875rem', cursor: 'pointer', fontFamily: 'inherit' }}>← Home</button>
       </div>

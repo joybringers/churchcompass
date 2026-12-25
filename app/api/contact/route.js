@@ -9,7 +9,7 @@ export async function POST(req) {
 
   const result = await sendEmail({
     to: 'hello@elmorilx.com',
-    fromName: 'Shalethe Enquiry',
+    fromName: 'ELMORIL Shalethe Enquiry',
     subject: `Custom plan enquiry from ${name}${churchName ? ` — ${churchName}` : ''}`,
     body: `Name: ${name}\nChurch: ${churchName || '(not given)'}\nEmail: ${email}\n\nMessage:\n${message}`,
   });
@@ -21,7 +21,7 @@ export async function POST(req) {
   // Auto-reply to the enquirer
   await sendEmail({
     to: email,
-    fromName: 'Shalethe',
+    fromName: 'ELMORIL Shalethe',
     subject: 'We received your enquiry',
     body: `Hi ${name},\n\nThanks for getting in touch about Shalethe! We've received your message and will get back to you within 1–2 business days.\n\nIn the meantime, if you have any urgent questions you can reply to this email.\n\nThe Shalethe Team\nhello@elmorilx.com`,
   });

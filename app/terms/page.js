@@ -1,4 +1,5 @@
 'use client';
+import BrandLogo from '@/components/BrandLogo';
 import { useRouter } from 'next/navigation';
 import LegalNotice from "@/components/LegalNotice";
 
@@ -20,10 +21,7 @@ export default function Terms() {
     <div style={{ minHeight: '100vh', background: '#f8fafc' }}>
       <header style={{ background: NAV, padding: '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }} onClick={() => router.push('/')}>
-          <div style={{ width: 32, height: 32, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-church" style={{ color: NAV, fontSize: 16 }} />
-          </div>
-          <span style={{ color: '#fff', fontWeight: 800, fontSize: '1rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
+          <BrandLogo dark />
         </div>
         <button onClick={() => router.push('/')} style={{ background: 'transparent', color: 'rgba(255,255,255,0.7)', border: 'none', fontSize: '0.875rem', cursor: 'pointer' }}>← Home</button>
       </header>
