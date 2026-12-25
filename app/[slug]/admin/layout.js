@@ -140,7 +140,7 @@ export default function AdminLayout({ children }) {
         <aside style={{ width: 220, background: NAV, display: 'flex', flexDirection: 'column', flexShrink: 0, position: 'sticky', top: 0, height: '100vh', overflowY: 'auto' }}>
           <div style={{ padding: '20px 16px 12px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-              <BrandLogo dark />
+              <BrandLogo dark size="13.5px" />
             </div>
             <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', marginTop: 6, paddingLeft: 2 }}>{church.name}</div>
             {(() => {
