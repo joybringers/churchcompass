@@ -22,14 +22,14 @@ export async function POST(req) {
     // Create the owner admin account
     await supabase.from('cc_admin_users').insert({ church_id: church.id, name: 'Church Admin', email: adminEmail, role: 'owner', password_hash });
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://churchcompass.elmorilx.com';
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://shalethe.elmorilx.com';
 
     // Send welcome email (best-effort)
     try {
       await sendEmail({
         to: adminEmail,
-        subject: `Welcome to ChurchCompass — ${name}`,
-        body: `Hi there,\n\nWelcome to ChurchCompass! Your church "${name}" has been registered successfully.\n\nHere are your details:\n  Church slug: ${slug}\n  Admin email: ${adminEmail}\n\nYou can log in to your admin dashboard here:\n  ${baseUrl}/${slug}/admin\n\nSet up your kiosk for check-in:\n  ${baseUrl}/${slug}/signin\n\nFirst-timer welcome form (share this link or print a QR code):\n  ${baseUrl}/${slug}/first-timer\n\nIf you have any questions, email admin@elmorilx.com or visit https://www.elmorilx.com/contact\n\nThe ChurchCompass Team\nPowered by Elmoril`,
+        subject: `Welcome to Shalethe — ${name}`,
+        body: `Hi there,\n\nWelcome to Shalethe! Your church "${name}" has been registered successfully.\n\nHere are your details:\n  Church slug: ${slug}\n  Admin email: ${adminEmail}\n\nYou can log in to your admin dashboard here:\n  ${baseUrl}/${slug}/admin\n\nSet up your kiosk for check-in:\n  ${baseUrl}/${slug}/signin\n\nFirst-timer welcome form (share this link or print a QR code):\n  ${baseUrl}/${slug}/first-timer\n\nIf you have any questions, email admin@elmorilx.com or visit https://www.elmorilx.com/contact\n\nThe Shalethe Team\nPowered by Elmoril`,
       });
     } catch { /* ignore */ }
 
@@ -81,6 +81,7 @@ export async function POST(req) {
               amount: isAnnual ? 2000000 : 200000, // kobo
               plan: planCode,
               callback_url: `${baseUrl}/${slug}/admin?upgraded=1`,
+              // NOTE: keep app: 'churchcompass'. The product is now called Shalethe, but the payment hub (Buru) routes webhooks by this tag.
               metadata: { app: 'churchcompass', church_id: church.id, billing: isAnnual ? 'annual' : 'monthly' },
             }),
           });

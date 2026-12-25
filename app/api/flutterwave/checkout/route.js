@@ -20,7 +20,7 @@ export async function POST(req) {
   const planId = isAnnual ? process.env.FLW_PLAN_ANNUAL_NGN : process.env.FLW_PLAN_MONTHLY_NGN;
   if (!planId) return NextResponse.json({ error: 'Flutterwave plans not configured.' }, { status: 500 });
 
-  const origin = req.headers.get('origin') || 'https://churchcompass.elmorilx.com';
+  const origin = req.headers.get('origin') || 'https://shalethe.elmorilx.com';
   const txRef = `cc_${church.id.replace(/-/g, '')}_${Date.now()}`;
 
   const res = await fetch('https://api.flutterwave.com/v3/payments', {

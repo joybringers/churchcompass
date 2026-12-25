@@ -146,7 +146,7 @@ export default function Pricing() {
               <path d="M12 2L8 8H2l4.5 3.5L4 18l8-5 8 5-2.5-6.5L22 8h-6L12 2z" fill={NAV} />
             </svg>
           </div>
-          <span style={{ color: '#fff', fontWeight: 800, fontSize: '0.95rem' }}>CHURCH<span style={{ color: GOLD }}>COMPASS</span></span>
+          <span style={{ color: '#fff', fontWeight: 800, fontSize: '0.95rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
         </div>
         <button onClick={() => router.push('/')} style={{ background: 'transparent', color: 'rgba(255,255,255,0.7)', border: 'none', fontSize: '0.875rem', cursor: 'pointer', fontFamily: 'inherit' }}>← Home</button>
       </div>
@@ -321,7 +321,7 @@ export default function Pricing() {
 
       {/* Footer */}
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
-        ELMORIL™ ChurchCompass — church management · elmorilx.com
+        ELMORIL™ Shalethe — church management software (ChMS) · elmorilx.com
         <span style={{ margin: '0 12px' }}>·</span>
         <button onClick={() => router.push('/privacy')} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'inherit' }}>Privacy Policy</button>
         <span style={{ margin: '0 12px' }}>·</span>

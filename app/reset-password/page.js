@@ -48,9 +48,9 @@ function ResetForm() {
     <div style={{ background: '#fff', borderRadius: 16, padding: '36px 32px', maxWidth: 400, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28 }}>
         <div style={{ width: 36, height: 36, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <i className="fas fa-compass" style={{ color: NAV, fontSize: 18 }} />
+          <i className="fas fa-church" style={{ color: NAV, fontSize: 18 }} />
         </div>
-        <span style={{ fontWeight: 800, color: NAV, fontSize: '0.95rem' }}>CHURCH<span style={{ color: GOLD }}>COMPASS</span></span>
+        <span style={{ fontWeight: 800, color: NAV, fontSize: '0.95rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
       </div>
 
       {done ? (
@@ -62,7 +62,7 @@ function ResetForm() {
       ) : (
         <>
           <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: NAV, marginBottom: 6 }}>Set a new password</h2>
-          <p style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: 24 }}>Choose a strong password for your ChurchCompass account.</p>
+          <p style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: 24 }}>Choose a strong password for your Shalethe account.</p>
           <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <input type="password" placeholder="New password (min 8 characters)" required value={password} onChange={e => setPassword(e.target.value)} style={inp} />
             <input type="password" placeholder="Confirm new password" required value={confirm} onChange={e => setConfirm(e.target.value)} style={inp} />
@@ -87,7 +87,7 @@ export default function ResetPassword() {
         </Suspense>
       </div>
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
-        ELMORIL™ ChurchCompass — church management · elmorilx.com
+        ELMORIL™ Shalethe — church management software (ChMS) · elmorilx.com
         <span style={{ margin: '0 12px' }}>·</span>
         <a href="/privacy" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', textDecoration: 'underline' }}>Privacy Policy</a>
         <span style={{ margin: '0 12px' }}>·</span>

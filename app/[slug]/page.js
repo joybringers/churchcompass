@@ -65,8 +65,8 @@ export default function ChurchProfile() {
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', padding: 24 }}>
       <div style={{ fontSize: '3rem', marginBottom: 12 }}>🔍</div>
       <h1 style={{ color: NAV, fontWeight: 800, marginBottom: 8 }}>Church not found</h1>
-      <p style={{ color: '#64748b' }}>The link "{slug}" doesn't match any church in ChurchCompass.</p>
-      <a href="/" style={{ marginTop: 20, color: NAV, fontWeight: 600, fontSize: '0.875rem' }}>← Back to ELMORIL™ ChurchCompass</a>
+      <p style={{ color: '#64748b' }}>The link "{slug}" doesn't match any church in Shalethe.</p>
+      <a href="/" style={{ marginTop: 20, color: NAV, fontWeight: 600, fontSize: '0.875rem' }}>← Back to ELMORIL™ Shalethe</a>
     </div>
   );
 
@@ -77,9 +77,9 @@ export default function ChurchProfile() {
       <div style={{ background: NAV, padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div style={{ width: 24, height: 24, borderRadius: 6, background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-compass" style={{ color: NAV, fontSize: 12 }} />
+            <i className="fas fa-church" style={{ color: NAV, fontSize: 12 }} />
           </div>
-          <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.78rem', fontWeight: 600 }}>Powered by CHURCH<span style={{ color: GOLD }}>COMPASS</span></span>
+          <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.78rem', fontWeight: 600 }}>Powered by SHALE<span style={{ color: GOLD }}>THE</span></span>
         </div>
         <button onClick={() => router.push(`/${slug}/admin`)}
           style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.6)', borderRadius: 8, padding: '5px 12px', cursor: 'pointer', fontSize: '0.75rem', fontFamily: 'inherit' }}>
@@ -194,7 +194,7 @@ export default function ChurchProfile() {
         {/* Footer */}
         <div style={{ textAlign: 'center', padding: '12px 0 32px', borderTop: '1px solid #e2e8f0' }}>
           <div style={{ color: '#cbd5e1', fontSize: '0.72rem' }}>
-            Managed with <a href="/" style={{ color: GOLD, fontWeight: 700, textDecoration: 'none' }}>ChurchCompass</a>
+            Managed with <a href="/" style={{ color: GOLD, fontWeight: 700, textDecoration: 'none' }}>Shalethe</a>
           </div>
         </div>
       </div>

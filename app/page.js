@@ -84,10 +84,10 @@ export default function Landing() {
       <header className="cc-nav" style={{ background: NAV, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 34, height: 34, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <i className="fas fa-compass" style={{ color: NAV, fontSize: 17 }} />
+            <i className="fas fa-church" style={{ color: NAV, fontSize: 17 }} />
           </div>
           <span className="cc-nav-logo-text" style={{ color: '#fff', fontWeight: 800, letterSpacing: '0.05em' }}>
-            CHURCH<span style={{ color: GOLD }}>COMPASS</span>
+            SHALE<span style={{ color: GOLD }}>THE</span>
           </span>
         </div>
         <div className="cc-nav-btns" style={{ display: 'flex', gap: 10 }}>
@@ -104,6 +104,9 @@ export default function Landing() {
 
       <section className="cc-hero" style={{ background: `linear-gradient(135deg, ${NAV} 0%, #2d5282 100%)`, textAlign: 'center', color: '#fff', flex: 1 }}>
         <div style={{ maxWidth: 640, margin: '0 auto' }}>
+          <p style={{ display: 'inline-block', color: GOLD, border: '1px solid rgba(245,158,11,0.5)', borderRadius: 999, padding: '6px 16px', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', margin: '0 0 18px' }}>
+            Church management software (ChMS)
+          </p>
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 20 }}>
             Simple tools for growing churches
           </h1>
@@ -226,7 +229,7 @@ export default function Landing() {
       </section>
 
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
-        ELMORIL™ ChurchCompass — church management · elmorilx.com
+        ELMORIL™ Shalethe — church management software (ChMS) · elmorilx.com
         <span style={{ margin: '0 12px' }}>·</span>
         <button onClick={() => router.push('/privacy')} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline' }}>Privacy Policy</button>
         <span style={{ margin: '0 12px' }}>·</span>

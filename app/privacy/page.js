@@ -21,9 +21,9 @@ export default function Privacy() {
       <header style={{ background: NAV, padding: '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }} onClick={() => router.push('/')}>
           <div style={{ width: 32, height: 32, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-compass" style={{ color: NAV, fontSize: 16 }} />
+            <i className="fas fa-church" style={{ color: NAV, fontSize: 16 }} />
           </div>
-          <span style={{ color: '#fff', fontWeight: 800, fontSize: '1rem' }}>CHURCH<span style={{ color: GOLD }}>COMPASS</span></span>
+          <span style={{ color: '#fff', fontWeight: 800, fontSize: '1rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
         </div>
         <button onClick={() => router.push('/')} style={{ background: 'transparent', color: 'rgba(255,255,255,0.7)', border: 'none', fontSize: '0.875rem', cursor: 'pointer' }}>← Home</button>
       </header>
@@ -33,8 +33,8 @@ export default function Privacy() {
         <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: 40 }}>Last updated: 1 November 2026</p>
 
         <Section title="1. Who we are">
-          <p>ChurchCompass is a service operated by <strong>ELMORIL Limited</strong> ("we", "us", "our"), a company registered in England and Wales. We provide free church management software to churches and faith communities.</p>
-          <p style={{ marginTop: 10 }}>For data protection purposes, ELMORIL Limited is the data controller for information we collect directly. Each church using ChurchCompass is a separate data controller for the personal data of their own members and visitors.</p>
+          <p>Shalethe is a service operated by <strong>ELMORIL Limited</strong> ("we", "us", "our"), a company registered in England and Wales. We provide free church management software to churches and faith communities.</p>
+          <p style={{ marginTop: 10 }}>For data protection purposes, ELMORIL Limited is the data controller for information we collect directly. Each church using Shalethe is a separate data controller for the personal data of their own members and visitors.</p>
           <p style={{ marginTop: 10 }}>Contact us: <strong>privacy@elmorilx.com</strong></p>
         </Section>
 
@@ -48,7 +48,7 @@ export default function Privacy() {
 
         <Section title="3. Why we collect it (lawful basis)">
           <ul style={{ paddingLeft: 20, margin: 0 }}>
-            <li style={{ marginBottom: 8 }}><strong>Contract performance</strong> — to provide the ChurchCompass service to registered churches.</li>
+            <li style={{ marginBottom: 8 }}><strong>Contract performance</strong> — to provide the Shalethe service to registered churches.</li>
             <li style={{ marginBottom: 8 }}><strong>Legitimate interests</strong> — to monitor platform usage, prevent abuse, and improve the service.</li>
             <li style={{ marginBottom: 8 }}><strong>Consent</strong> — for first-timer forms and any optional fields where a visitor voluntarily provides information.</li>
           </ul>
@@ -78,7 +78,7 @@ export default function Privacy() {
         </Section>
 
         <Section title="7. Your rights under UK GDPR">
-          <p>If you are an individual whose data has been entered into ChurchCompass, you have the right to:</p>
+          <p>If you are an individual whose data has been entered into Shalethe, you have the right to:</p>
           <ul style={{ paddingLeft: 20, margin: '10px 0 0' }}>
             <li style={{ marginBottom: 6 }}>Access the personal data held about you</li>
             <li style={{ marginBottom: 6 }}>Request correction of inaccurate data</li>
@@ -90,12 +90,12 @@ export default function Privacy() {
         </Section>
 
         <Section title="8. Cookies and tracking">
-          <p>ChurchCompass does not use advertising cookies or third-party tracking. We use <code>sessionStorage</code> (not cookies) to maintain your admin login session within a browser tab. No tracking pixels or analytics scripts are loaded.</p>
+          <p>Shalethe does not use advertising cookies or third-party tracking. We use <code>sessionStorage</code> (not cookies) to maintain your admin login session within a browser tab. No tracking pixels or analytics scripts are loaded.</p>
         </Section>
 
         <Section title="9. Children's data">
           <p>Children's check-in data is collected on behalf of the church for safeguarding purposes. Pickup codes are used to verify authorised collection. This data is not shared with any third party and is visible only to the church admin.</p>
-          <p style={{ marginTop: 10 }}>Churches using ChurchCompass for children's check-in are responsible for obtaining appropriate consent from parents or guardians in accordance with their own safeguarding policies.</p>
+          <p style={{ marginTop: 10 }}>Churches using Shalethe for children's check-in are responsible for obtaining appropriate consent from parents or guardians in accordance with their own safeguarding policies.</p>
         </Section>
 
         <Section title="10. Security">
@@ -112,7 +112,7 @@ export default function Privacy() {
       </div>
 
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
-        ELMORIL™ ChurchCompass — free church management · elmorilx.com
+        ELMORIL™ Shalethe — free church management software (ChMS) · elmorilx.com
       <div style={{ marginTop: 8, fontSize: "0.72rem", lineHeight: 1.5 }}><LegalNotice /></div>
       </footer>
     </div>

@@ -52,12 +52,12 @@ export async function POST(req) {
 
   // Email the new admin their credentials (best-effort)
   const { data: churchDetails } = await supabase.from('cc_churches').select('name, slug').eq('id', churchId).single();
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://churchcompass.elmorilx.com';
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://shalethe.elmorilx.com';
   try {
     await sendEmail({
       to: email,
-      subject: `You've been added as an admin — ${churchDetails?.name || 'ChurchCompass'}`,
-      body: `Hi ${name},\n\nYou've been added as an admin for ${churchDetails?.name || 'your church'} on ChurchCompass.\n\nYour login details:\n  Email: ${email}\n  Password: ${password}\n\nSign in here:\n  ${baseUrl}/${churchDetails?.slug}/admin\n\nYou can change your password after signing in.\n\nThe ChurchCompass Team`,
+      subject: `You've been added as an admin — ${churchDetails?.name || 'Shalethe'}`,
+      body: `Hi ${name},\n\nYou've been added as an admin for ${churchDetails?.name || 'your church'} on Shalethe.\n\nYour login details:\n  Email: ${email}\n  Password: ${password}\n\nSign in here:\n  ${baseUrl}/${churchDetails?.slug}/admin\n\nYou can change your password after signing in.\n\nThe Shalethe Team`,
     });
   } catch { /* ignore */ }
 

@@ -1,6 +1,12 @@
 export const metadata = {
-  title: 'ChurchCompass',
-  description: 'Free church management — attendance, sign-in, first timers and more.',
+  title: 'Shalethe | Church Management Software (ChMS)',
+  description: 'Shalethe by ELMORIL is church management software (ChMS): attendance, children\'s sign-in, first-timer forms, member directory and events. Free plan available.',
+  openGraph: {
+    title: 'Shalethe | Church Management Software (ChMS)',
+    description: 'Attendance, children\'s sign-in, first-timer forms, member directory and events for churches.',
+    siteName: 'Shalethe',
+    type: 'website',
+  },
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },

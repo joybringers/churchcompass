@@ -72,7 +72,7 @@ export default function Communications() {
       <div style={{ background: '#fff', borderRadius: 16, padding: '36px 28px', boxShadow: '0 1px 8px rgba(0,0,0,0.06)', textAlign: 'center', marginTop: 24 }}>
         <i className="fas fa-lock" style={{ fontSize: 32, color: '#e2e8f0', marginBottom: 14, display: 'block' }} />
         <div style={{ fontWeight: 800, color: NAV, fontSize: '1.1rem', marginBottom: 8 }}>Pro feature</div>
-        <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: 20 }}>Send emails to your members, groups, or first timers directly from ChurchCompass.</p>
+        <p style={{ color: '#64748b', fontSize: '0.875rem', marginBottom: 20 }}>Send emails to your members, groups, or first timers directly from Shalethe.</p>
         <button onClick={() => window.location.href = `/${ctx.slug}/admin/settings`}
           style={{ background: GOLD, color: NAV, border: 'none', borderRadius: 10, padding: '12px 28px', fontWeight: 800, cursor: 'pointer', fontSize: '0.9rem' }}>
           Upgrade to Pro →

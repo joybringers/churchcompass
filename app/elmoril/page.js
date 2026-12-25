@@ -136,16 +136,16 @@ export default function ElmorilAdmin() {
 
   // ── OUTREACH HELPERS ──
   const EMAIL_TEMPLATE = (name) =>
-    `Hi${name ? ` ${name} team` : ''},\n\nWe noticed you haven't been active on ChurchCompass recently and wanted to check in.\n\nIs there anything we can help you with? We'd love to support you in getting the most out of ChurchCompass — whether that's setting up members, tracking attendance, or anything else.\n\nFeel free to reply to this email or book a quick call.\n\nWarm regards,\nThe ChurchCompass Team`;
+    `Hi${name ? ` ${name} team` : ''},\n\nWe noticed you haven't been active on Shalethe recently and wanted to check in.\n\nIs there anything we can help you with? We'd love to support you in getting the most out of Shalethe — whether that's setting up members, tracking attendance, or anything else.\n\nFeel free to reply to this email or book a quick call.\n\nWarm regards,\nThe Shalethe Team`;
 
   const openEmailModal = (target, church) => {
-    setEmailSubj('Following up — ChurchCompass');
+    setEmailSubj('Following up — Shalethe');
     setEmailBody(EMAIL_TEMPLATE(target === 'single' ? church.name : ''));
     setEmailModal({ target, church });
   };
 
   const quickMailto = (church) => {
-    const s = encodeURIComponent('Following up — ChurchCompass');
+    const s = encodeURIComponent('Following up — Shalethe');
     const b = encodeURIComponent(EMAIL_TEMPLATE(church.name));
     window.open(`mailto:${church.adminEmail}?subject=${s}&body=${b}`, '_blank');
   };
@@ -153,7 +153,7 @@ export default function ElmorilAdmin() {
   const mailtoAllInactive = () => {
     if (!churches) return;
     const bccs = churches.filter(c => !c.isActive).map(c => c.adminEmail).join(',');
-    const s = encodeURIComponent('Following up — ChurchCompass');
+    const s = encodeURIComponent('Following up — Shalethe');
     const b = encodeURIComponent(EMAIL_TEMPLATE(''));
     window.open(`mailto:?bcc=${bccs}&subject=${s}&body=${b}`, '_blank');
   };
@@ -217,11 +217,11 @@ export default function ElmorilAdmin() {
         <div style={{ background: '#fff', borderRadius: 20, padding: '44px 40px', width: '100%', maxWidth: 400, boxShadow: '0 40px 100px rgba(0,0,0,0.5)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, background: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <i className="fas fa-compass" style={{ color: '#fff', fontSize: 18 }} />
+              <i className="fas fa-church" style={{ color: '#fff', fontSize: 18 }} />
             </div>
             <div>
               <div style={{ fontWeight: 900, fontSize: '0.9rem', color: NAV, letterSpacing: '0.04em' }}>ELMORIL <span style={{ color: ACCENT }}>PLATFORM</span></div>
-              <div style={{ fontSize: '0.68rem', color: '#94a3b8' }}>Internal Admin · ChurchCompass</div>
+              <div style={{ fontSize: '0.68rem', color: '#94a3b8' }}>Internal Admin · Shalethe</div>
             </div>
           </div>
           <h1 style={{ fontSize: '1.4rem', fontWeight: 900, color: NAV, marginBottom: 6 }}>Platform Overview</h1>
@@ -278,7 +278,7 @@ export default function ElmorilAdmin() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <div style={{ width: 28, height: 28, borderRadius: 8, background: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <i className="fas fa-compass" style={{ color: '#fff', fontSize: 13 }} />
+              <i className="fas fa-church" style={{ color: '#fff', fontSize: 13 }} />
             </div>
             <span style={{ color: '#fff', fontWeight: 900, fontSize: '0.85rem', letterSpacing: '0.04em' }}>ELMORIL <span style={{ color: ACCENT }}>PLATFORM</span></span>
           </div>

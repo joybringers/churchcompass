@@ -20,7 +20,7 @@ export async function POST(req) {
   if (!church) return NextResponse.json({ error: 'Church not found.' }, { status: 404 });
   if (church.plan === 'pro') return NextResponse.json({ error: 'Already on Pro.' }, { status: 400 });
 
-  const origin = req.headers.get('origin') || 'https://churchcompass.elmorilx.com';
+  const origin = req.headers.get('origin') || 'https://shalethe.elmorilx.com';
 
   // Reuse or create Stripe customer
   let customerId = church.stripe_customer_id;

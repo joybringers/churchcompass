@@ -102,10 +102,10 @@ export default function AdminLayout({ children }) {
       <div style={{ background: '#fff', borderRadius: 16, padding: '36px 32px', maxWidth: 400, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
           <div style={{ width: 36, height: 36, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-compass" style={{ color: NAV, fontSize: 18 }} />
+            <i className="fas fa-church" style={{ color: NAV, fontSize: 18 }} />
           </div>
           <div>
-            <div style={{ fontWeight: 800, color: NAV, fontSize: '0.95rem' }}>CHURCH<span style={{ color: GOLD }}>COMPASS</span></div>
+            <div style={{ fontWeight: 800, color: NAV, fontSize: '0.95rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></div>
             <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{church.name}</div>
           </div>
         </div>
@@ -143,9 +143,9 @@ export default function AdminLayout({ children }) {
           <div style={{ padding: '20px 16px 12px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
               <div style={{ width: 28, height: 28, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <i className="fas fa-compass" style={{ color: NAV, fontSize: 14 }} />
+                <i className="fas fa-church" style={{ color: NAV, fontSize: 14 }} />
               </div>
-              <span style={{ color: '#fff', fontWeight: 800, fontSize: '0.85rem' }}>CHURCH<span style={{ color: GOLD }}>COMPASS</span></span>
+              <span style={{ color: '#fff', fontWeight: 800, fontSize: '0.85rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
             </div>
             <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.75rem', marginTop: 6, paddingLeft: 2 }}>{church.name}</div>
             {(() => {

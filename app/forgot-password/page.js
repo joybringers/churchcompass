@@ -37,9 +37,9 @@ export default function ForgotPassword() {
       <div style={{ background: '#fff', borderRadius: 16, padding: '36px 32px', maxWidth: 400, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28 }}>
           <div style={{ width: 36, height: 36, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-compass" style={{ color: NAV, fontSize: 18 }} />
+            <i className="fas fa-church" style={{ color: NAV, fontSize: 18 }} />
           </div>
-          <span style={{ fontWeight: 800, color: NAV, fontSize: '0.95rem' }}>CHURCH<span style={{ color: GOLD }}>COMPASS</span></span>
+          <span style={{ fontWeight: 800, color: NAV, fontSize: '0.95rem' }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
         </div>
 
         {done ? (
@@ -78,7 +78,7 @@ export default function ForgotPassword() {
     </div>
 
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
-        ELMORIL™ ChurchCompass — church management · elmorilx.com
+        ELMORIL™ Shalethe — church management software (ChMS) · elmorilx.com
         <span style={{ margin: '0 12px' }}>·</span>
         <a href="/privacy" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', textDecoration: 'underline' }}>Privacy Policy</a>
         <span style={{ margin: '0 12px' }}>·</span>

@@ -18,7 +18,7 @@ export async function POST(req) {
 
   if (!church?.stripe_customer_id) return NextResponse.json({ error: 'No billing account found.' }, { status: 404 });
 
-  const origin = req.headers.get('origin') || 'https://churchcompass.elmorilx.com';
+  const origin = req.headers.get('origin') || 'https://shalethe.elmorilx.com';
   const session = await stripe.billingPortal.sessions.create({
     customer: church.stripe_customer_id,
     return_url: `${origin}/${church.slug}/admin/settings`,

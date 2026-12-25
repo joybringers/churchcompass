@@ -52,7 +52,7 @@ export async function GET(req) {
     return NextResponse.json({ ok: true, sent: 0 });
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://churchcompass.elmorilx.com';
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://shalethe.elmorilx.com';
   let sent = 0;
 
   for (const church of churches) {
@@ -70,7 +70,7 @@ export async function GET(req) {
 
     const body = `Hi,
 
-This is a reminder from ChurchCompass that the following DBS ${records.length === 1 ? 'check is' : 'checks are'} due for renewal within the next 30 days for ${church.name}:
+This is a reminder from Shalethe that the following DBS ${records.length === 1 ? 'check is' : 'checks are'} due for renewal within the next 30 days for ${church.name}:
 
 ${lines}
 
@@ -81,14 +81,14 @@ ${baseUrl}/${church.slug}/admin/guard
 
 If you have any questions, reply to this email.
 
-The ChurchCompass Team
+The Shalethe Team
 Powered by ELMORIL™`;
 
     const result = await sendEmail({
       to: church.admin_email,
       subject,
       body,
-      fromName: 'ChurchCompass Safeguarding',
+      fromName: 'Shalethe Safeguarding',
     });
 
     if (result.sent) {

@@ -22,7 +22,7 @@ export async function POST(req) {
     : process.env.PAYSTACK_PLAN_MONTHLY_NGN;
   // Paystack amounts are in kobo: ₦2,000 = 200000, ₦20,000 = 2000000
   const amount = isAnnual ? 2000000 : 200000;
-  const origin = process.env.NEXT_PUBLIC_BASE_URL || 'https://churchcompass.elmorilx.com';
+  const origin = process.env.NEXT_PUBLIC_BASE_URL || 'https://shalethe.elmorilx.com';
 
   const res = await fetch('https://api.paystack.co/transaction/initialize', {
     method: 'POST',
@@ -36,6 +36,7 @@ export async function POST(req) {
       plan: planCode,
       callback_url: `${origin}/${church.slug}/admin/settings?upgraded=1`,
       metadata: {
+        // NOTE: keep app: 'churchcompass'. The product is now called Shalethe, but the payment hub (Buru) routes webhooks by this tag.
         app: 'churchcompass',
         church_id: church.id,
         billing: isAnnual ? 'annual' : 'monthly',

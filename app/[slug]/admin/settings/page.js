@@ -270,7 +270,7 @@ export default function Settings() {
             <div>
               <label style={lbl}>Admin URL slug</label>
               <div style={{ padding: '10px 12px', background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: 10, fontSize: '0.875rem', color: '#64748b', fontFamily: 'monospace' }}>
-                churchcompass.elmorilx.com/{slug}/admin
+                shalethe.elmorilx.com/{slug}/admin
               </div>
               <p style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: 4 }}>URL slugs cannot be changed after registration.</p>
             </div>

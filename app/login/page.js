@@ -36,9 +36,9 @@ export default function Login() {
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32, cursor: 'pointer' }} onClick={() => router.push('/')}>
         <div style={{ width: 32, height: 32, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <i className="fas fa-compass" style={{ color: NAV, fontSize: 16 }} />
+          <i className="fas fa-church" style={{ color: NAV, fontSize: 16 }} />
         </div>
-        <span style={{ fontWeight: 800, fontSize: '1.1rem', color: NAV }}>CHURCH<span style={{ color: GOLD }}>COMPASS</span></span>
+        <span style={{ fontWeight: 800, fontSize: '1.1rem', color: NAV }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
       </div>
 
       <div style={{ background: '#fff', borderRadius: 16, padding: '36px 32px', maxWidth: 440, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
@@ -77,7 +77,7 @@ export default function Login() {
       </div>
 
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
-        ELMORIL™ ChurchCompass — church management · elmorilx.com
+        ELMORIL™ Shalethe — church management software (ChMS) · elmorilx.com
         <span style={{ margin: '0 12px' }}>·</span>
         <a href="/privacy" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', textDecoration: 'underline' }}>Privacy Policy</a>
         <span style={{ margin: '0 12px' }}>·</span>

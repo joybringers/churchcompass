@@ -162,7 +162,7 @@ export default function Events() {
             <i className="fas fa-link" style={{ color: '#16a34a', fontSize: 14 }} />
             <span style={{ color: '#166534', fontSize: '0.85rem' }}>Public events page: </span>
             <code style={{ color: '#15803d', fontSize: '0.8rem', background: '#dcfce7', padding: '2px 8px', borderRadius: 6 }}>
-              {typeof window !== 'undefined' ? window.location.origin : 'https://churchcompass.elmorilx.com'}/{ctx.slug}/events
+              {typeof window !== 'undefined' ? window.location.origin : 'https://shalethe.elmorilx.com'}/{ctx.slug}/events
             </code>
             <button onClick={() => window.open(`${window.location.origin}/${ctx.slug}/events`, '_blank')}
               style={{ background: '#16a34a', color: '#fff', border: 'none', borderRadius: 6, padding: '4px 12px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}>

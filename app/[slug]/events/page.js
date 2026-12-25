@@ -215,7 +215,7 @@ export default function PublicEvents() {
         )}
 
         <p style={{ textAlign: 'center', color: '#cbd5e1', fontSize: '0.75rem', marginTop: 40 }}>
-          Powered by ELMORIL™ ChurchCompass
+          Powered by ELMORIL™ Shalethe
         </p>
       </div>
     </div>

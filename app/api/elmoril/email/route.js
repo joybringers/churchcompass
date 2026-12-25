@@ -15,7 +15,7 @@ export async function POST(req) {
   }
 
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const from = process.env.RESEND_FROM_EMAIL || 'ChurchCompass <hello@churchcompass.app>';
+  const from = process.env.RESEND_FROM_EMAIL || 'Shalethe <noreply@elmorilx.com>';
 
   try {
     // Send individually to each recipient (avoids leaking emails in To: header)

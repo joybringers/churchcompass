@@ -56,9 +56,9 @@ function RegisterForm() {
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32 }}>
         <div style={{ width: 32, height: 32, borderRadius: '50%', background: GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <i className="fas fa-compass" style={{ color: NAV, fontSize: 16 }} />
+          <i className="fas fa-church" style={{ color: NAV, fontSize: 16 }} />
         </div>
-        <span style={{ fontWeight: 800, fontSize: '1.1rem', color: NAV }}>CHURCH<span style={{ color: GOLD }}>COMPASS</span></span>
+        <span style={{ fontWeight: 800, fontSize: '1.1rem', color: NAV }}>SHALE<span style={{ color: GOLD }}>THE</span></span>
       </div>
 
       <div style={{ background: '#fff', borderRadius: 16, padding: '36px 32px', maxWidth: 540, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
@@ -94,10 +94,10 @@ function RegisterForm() {
           <div>
             <label style={lbl}>Your URL slug <span style={{ color: '#dc2626' }}>*</span></label>
             <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #dde3f0', borderRadius: 10, overflow: 'hidden' }}>
-              <span style={{ padding: '11px 12px', background: '#f1f5f9', color: '#64748b', fontSize: '0.85rem', borderRight: '1px solid #dde3f0', whiteSpace: 'nowrap' }}>churchcompass.elmorilx.com/</span>
+              <span style={{ padding: '11px 12px', background: '#f1f5f9', color: '#64748b', fontSize: '0.85rem', borderRight: '1px solid #dde3f0', whiteSpace: 'nowrap' }}>shalethe.elmorilx.com/</span>
               <input style={{ ...inp, border: 'none', borderRadius: 0, outline: 'none' }} value={form.slug} onChange={e => set('slug', slugify(e.target.value))} required placeholder="city-of-god" />
             </div>
-            <p style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>Kiosk: churchcompass.elmorilx.com/{form.slug || 'your-slug'}/signin</p>
+            <p style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>Kiosk: shalethe.elmorilx.com/{form.slug || 'your-slug'}/signin</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div><label style={lbl}>Denomination</label><input style={inp} value={form.denomination} onChange={e => set('denomination', e.target.value)} placeholder="e.g. Baptist" /></div>
@@ -145,7 +145,7 @@ function RegisterForm() {
       </div>
 
       <footer style={{ background: '#0f1f35', padding: '20px 32px', textAlign: 'center', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>
-        ELMORIL™ ChurchCompass — church management · elmorilx.com
+        ELMORIL™ Shalethe — church management software (ChMS) · elmorilx.com
         <span style={{ margin: '0 12px' }}>·</span>
         <a href="/privacy" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', textDecoration: 'underline' }}>Privacy Policy</a>
         <span style={{ margin: '0 12px' }}>·</span>

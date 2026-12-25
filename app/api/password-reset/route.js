@@ -4,7 +4,7 @@ import crypto from 'crypto';
 import { supabase } from '@/lib/supabase';
 import { sendEmail } from '@/lib/email';
 
-const BASE = process.env.NEXT_PUBLIC_BASE_URL || 'https://churchcompass.elmorilx.com';
+const BASE = process.env.NEXT_PUBLIC_BASE_URL || 'https://shalethe.elmorilx.com';
 
 // POST — request a reset link for a named admin account
 export async function POST(req) {
@@ -35,8 +35,8 @@ export async function POST(req) {
       try {
         await sendEmail({
           to: admin.email,
-          subject: 'Reset your ChurchCompass password',
-          body: `Hi ${admin.name},\n\nWe received a request to reset the password for your ChurchCompass admin account at ${churchName}.\n\nClick the link below to set a new password. This link expires in 1 hour.\n\n${resetUrl}\n\nIf you didn't request this, you can safely ignore this email — your password won't change.\n\nChurchCompass Team`,
+          subject: 'Reset your Shalethe password',
+          body: `Hi ${admin.name},\n\nWe received a request to reset the password for your Shalethe admin account at ${churchName}.\n\nClick the link below to set a new password. This link expires in 1 hour.\n\n${resetUrl}\n\nIf you didn't request this, you can safely ignore this email — your password won't change.\n\nShalethe Team`,
         });
       } catch { /* ignore */ }
     }

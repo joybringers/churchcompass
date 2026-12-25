@@ -125,15 +125,15 @@ export default function HelpPage() {
 
         {/* Page header */}
         <div style={{ marginBottom: 32 }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>ELMORIL™ ChurchCompass</div>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>ELMORIL™ Shalethe</div>
           <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: NAV, margin: '0 0 8px' }}>User Guide</h1>
-          <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Everything you need to get the most out of ChurchCompass — from setup to daily use.</p>
+          <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Everything you need to get the most out of Shalethe — from setup to daily use.</p>
         </div>
 
         {/* ── 1. INTRODUCTION ── */}
-        <SectionHeader id="intro" number="1" title="Introduction" icon="fa-compass" />
-        <P>ELMORIL™ ChurchCompass is a web-based church management platform built by ELMORIL Limited to help churches of all sizes run smoothly. Everything your team needs — member records, kiosk sign-in, attendance tracking, digital welcome cards, event management, and safeguarding logs — is in one place, accessible from any device with a browser.</P>
-        <H2>What ChurchCompass does for you</H2>
+        <SectionHeader id="intro" number="1" title="Introduction" icon="fa-church" />
+        <P>ELMORIL™ Shalethe is a web-based church management system (ChMS) built by ELMORIL Limited to help churches of all sizes run smoothly. Everything your team needs — member records, kiosk sign-in, attendance tracking, digital welcome cards, event management, and safeguarding logs — is in one place, accessible from any device with a browser.</P>
+        <H2>What Shalethe does for you</H2>
         <UL items={[
           'Keep a live directory of your congregation — adults, youth, and children all in one Members list.',
           'Run a self-service kiosk on a tablet so members check in and out without a desk volunteer.',
@@ -142,12 +142,12 @@ export default function HelpPage() {
           'Log safeguarding incidents and DBS/clearance records in the Guard module.',
           'See attendance trends and CSV-export your data at any time.',
         ]} />
-        <P>Each church gets its own private URL slug (e.g. <Url path="churchcompass.elmorilx.com/grace-community" />). Your kiosk, first-timer form, and admin dashboard all live under that address. No app download required — everything works in a browser.</P>
+        <P>Each church gets its own private URL slug (e.g. <Url path="shalethe.elmorilx.com/grace-community" />). Your kiosk, first-timer form, and admin dashboard all live under that address. No app download required — everything works in a browser.</P>
 
         {/* ── 2. GETTING STARTED ── */}
         <SectionHeader id="getting-started" number="2" title="Getting Started" icon="fa-rocket" />
         <H2>Step 1 — Register your church</H2>
-        <P>Go to <Url path="churchcompass.elmorilx.com" /> and click <strong>Register Your Church</strong> (top-right corner) or <strong>Get Started Free</strong>. Fill in the registration form:</P>
+        <P>Go to <Url path="shalethe.elmorilx.com" /> and click <strong>Register Your Church</strong> (top-right corner) or <strong>Get Started Free</strong>. Fill in the registration form:</P>
         <UL items={[
           'Church name — appears on your kiosk and member records.',
           'URL slug — a short web-safe name (e.g. grace-community). This becomes part of your unique web address.',
@@ -160,7 +160,7 @@ export default function HelpPage() {
         <P>After submitting the form you will receive a confirmation email. Click the link inside to activate your account. If you do not see it within a few minutes, check your spam/junk folder.</P>
 
         <H2>Step 3 — Sign in to your admin dashboard</H2>
-        <P>Go to <Url path="churchcompass.elmorilx.com/YOUR-SLUG/admin" /> and enter your admin email and password.</P>
+        <P>Go to <Url path="shalethe.elmorilx.com/YOUR-SLUG/admin" /> and enter your admin email and password.</P>
 
         {/* ── 3. PLANS ── */}
         <SectionHeader id="plans" number="3" title="Plans & Pricing" icon="fa-tag" />
@@ -222,7 +222,7 @@ export default function HelpPage() {
         <SectionHeader id="kiosk" number="6" title="The Kiosk (Check-in / Check-out)" icon="fa-desktop" />
         <H2>Setting up your kiosk</H2>
         <P>Open the kiosk URL on a tablet browser:</P>
-        <div style={{ margin: '8px 0 12px' }}><Url path="churchcompass.elmorilx.com/YOUR-SLUG/signin" /></div>
+        <div style={{ margin: '8px 0 12px' }}><Url path="shalethe.elmorilx.com/YOUR-SLUG/signin" /></div>
         <Tip>Bookmark the kiosk URL in the tablet browser and set it to full-screen (kiosk mode) so members see only the sign-in screen.</Tip>
 
         <H2>The sign-in screen</H2>
@@ -238,7 +238,7 @@ export default function HelpPage() {
         {/* ── 7. FIRST TIMERS ── */}
         <SectionHeader id="firsttimers" number="7" title="First-timer Forms" icon="fa-user-plus" />
         <H2>The first-timer URL</H2>
-        <div style={{ margin: '8px 0 12px' }}><Url path="churchcompass.elmorilx.com/YOUR-SLUG/firsttimer" /></div>
+        <div style={{ margin: '8px 0 12px' }}><Url path="shalethe.elmorilx.com/YOUR-SLUG/firsttimer" /></div>
         <P>Direct new visitors to this URL on a tablet or give them the link to fill in on their phone.</P>
 
         <H2>What the form collects</H2>
@@ -335,7 +335,7 @@ export default function HelpPage() {
 
         {/* Footer */}
         <div style={{ marginTop: 48, padding: '24px 0', borderTop: '1px solid #e2e8f0', textAlign: 'center' }}>
-          <p style={{ color: '#94a3b8', fontSize: '0.8rem' }}>ELMORIL™ ChurchCompass is built by ELMORIL Limited</p>
+          <p style={{ color: '#94a3b8', fontSize: '0.8rem' }}>ELMORIL™ Shalethe is built by ELMORIL Limited</p>
           <a href="mailto:admin@elmorilx.com" style={{ color: NAV, fontSize: '0.85rem', fontWeight: 600 }}>admin@elmorilx.com</a>
           <span style={{ color: '#cbd5e1', margin: '0 8px' }}>·</span>
           <a href="https://elmorilx.com" target="_blank" rel="noreferrer" style={{ color: NAV, fontSize: '0.85rem', fontWeight: 600 }}>elmorilx.com</a>
